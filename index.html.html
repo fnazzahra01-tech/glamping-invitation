@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glamping Invitation</title>
+  <style>
+    body {
+      font-family: 'Trebuchet MS', sans-serif;
+      background: linear-gradient(to bottom, #eafbea, #d4f4dd);
+      margin: 0;
+      padding: 20px;
+      color: #2f4f2f;
+    }
+    h1 {
+      text-align: center;
+      color: #2e8b57;
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      background: #2e8b57;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #246b45;
+    }
+    .note {
+      text-align: center;
+      margin-top: 15px;
+      font-style: italic;
+      color: #555;
+    }
+    .nature {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    #confirmation {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+      color: #2e8b57;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌲 Invitation for a Fun and Healing Glamping 🌿</h1>
+  <p style="text-align:center;">📅 17 November – 19 November<br><br>
+  💰 Fees for 3 days 2 nights include 1 breakfast is <b>RM171.50/person</b>.<br>
+  Please submit your payment proof to <b>Raihanah</b>.</p>
+
+  <form id="glampingForm" action="https://formspree.io/f/xdkwkbrg" method="POST">
+    <div class="nature">🍃✨🌸</div>
+
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="age">Age</label>
+    <input type="number" id="age" name="age" required>
+
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender" required>
+      <option value="">-- Select --</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <label for="attendance">Are you able to attend?</label>
+    <select id="attendance" name="attendance" required>
+      <option value="">-- Select --</option>
+      <option value="Yes">Yes, I’ll be there 🌟</option>
+      <option value="No">Sorry, I can’t make it</option>
+    </select>
+
+    <button type="submit">Submit RSVP</button>
+    <p class="note">🌼 Thank you! We can’t wait to see you 🌼</p>
+  </form>
+
+  <div id="confirmation"></div>
+
+  <script>
+    const form = document.getElementById('glampingForm');
+    const confirmation = document.getElementById('confirmation');
+
+    form.addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      // collect form data
+      const data = new FormData(form);
+      const attendance = data.get("attendance");
+
+      // send data to Formspree
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.style.display = "none"; // hide form after submission
+        if (attendance === "Yes") {
+          confirmation.innerText = "✅ Your RSVP has been sent successfully! We'll see you at the venue!";
+        } else {
+          confirmation.innerText = "✅ Your RSVP has been sent successfully! We're sad that you can't go but hopefully we'll be able to hangout soon!";
+        }
+      } else {
+        confirmation.innerText = "⚠️ Oops! Something went wrong. Please try again.";
+      }
+    });
+  </script>
+</body>
+</html>
+
